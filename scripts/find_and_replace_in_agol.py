@@ -62,10 +62,10 @@ def main(username, password, search_term, replace_text=None, apply=False):
 
         label = f"{item.title} ({item.type}) - ID: {item.id}"
         if replace_text is None:
-            if search_term in json.dumps(data):
+            _, count = replace_in_json(data, search_term, "")
+            if count:
                 matched += 1
                 tqdm.write(label)
-            continue
 
         try:
             updated_data, count = replace_in_json(data, search_term, replace_text)
