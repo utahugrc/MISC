@@ -28,3 +28,20 @@ sync_gsm_secret_to_gha() (
     --project="$1" --secret="$2" --out-file="$secret_file" &&
     gh secret set "$2" --repo="$3" --env="$4" < "$secret_file"
 )
+
+sync_gsm_secret_to_user_secrets() (
+  if [ "$#" -ne 3 ]; then
+    echo 'Usage: sync_gsm_secret_to_user_secrets PROJECT SECRET USER_SECRET_KEY' >&2
+    return 2
+  fi
+
+  umask 077
+  secret_file=$(mktemp) || return 1
+  trap 'rm -f "$secret_file"' EXIT
+
+  gcloud secrets versions access latest \
+    --project="$1" --secret="$2" --out-file="$secret_file" || return
+
+  secret_value=$(<"$secret_file") || return 1
+  dotnet user-secrets set "$3" "$secret_value" --project "$1"
+)
