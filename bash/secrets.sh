@@ -31,7 +31,7 @@ sync_gsm_secret_to_gha() (
 
 sync_gsm_secret_to_user_secrets() (
   if [ "$#" -ne 3 ]; then
-    echo 'Usage: sync_gsm_secret_to_user_secrets PROJECT SECRET USER_SECRET_KEY' >&2
+    echo 'Usage: sync_gsm_secret_to_user_secrets GCP_PROJECT SECRET USER_SECRET_KEY' >&2
     return 2
   fi
 
@@ -43,5 +43,5 @@ sync_gsm_secret_to_user_secrets() (
     --project="$1" --secret="$2" --out-file="$secret_file" || return
 
   secret_value=$(<"$secret_file") || return 1
-  dotnet user-secrets set "$3" "$secret_value" --project "$1"
+  dotnet user-secrets set "$3" "$secret_value"
 )
